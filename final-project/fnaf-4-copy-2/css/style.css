@@ -19,3 +19,11 @@ body {
   overflow: hidden; /* Hide anything that goes off the window size */
   background: black;
 }
+
+/* Stretches the canvas to always fill the browser window, instead
+   of relying on the Fullscreen API (which gets blocked in a lot of
+   embedded previews) */
+canvas {
+  width: 100vw;
+  height: 100vh;
+}
