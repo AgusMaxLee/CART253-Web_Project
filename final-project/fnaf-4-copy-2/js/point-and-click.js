@@ -23,8 +23,10 @@ let transitionImg;
 // An array of screen regions, each one a clickable/hoverable zone
 let zones = [];
 
-// Whether the debug zone outlines are currently visible (press "t" to toggle)
-let showZoneOutlines = false;
+// Whether debug info is currently visible (press "t" to toggle):
+// the zone outlines, and the threat side/phase/timer that's standing
+// in for audio cues the player would otherwise have to listen for
+let debugMode = false;
 
 // Footsteps while transitioning, the door opening once a peek
 // begins, and the light switch toggling on/off

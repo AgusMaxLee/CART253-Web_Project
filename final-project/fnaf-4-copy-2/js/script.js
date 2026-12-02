@@ -52,20 +52,19 @@ function draw() {
     updateThreat();
     drawPointAndClick();
 
-    if (showZoneOutlines) {
+    if (debugMode) {
         drawZoneOutlines();
+        drawThreatDebug();
     }
-
-    drawThreatDebug();
 }
 
 /**
- * Toggles the debug zone outlines on/off when "t" is pressed, and
- * tries to close the door when space is pressed
+ * Toggles debug mode on/off when "t" is pressed, and tries to close
+ * the door when space is pressed
  */
 function keyPressed() {
     if (key === 't' || key === 'T') {
-        showZoneOutlines = !showZoneOutlines;
+        debugMode = !debugMode;
     }
 
     if (key === ' ') {

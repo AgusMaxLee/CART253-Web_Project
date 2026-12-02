@@ -76,9 +76,24 @@ function drawGameOver() {
 }
 
 /**
+ * Returns how many frames the current phase has before it turns
+ * into a jumpscare, or null if that phase has no deadline
+ */
+function getPhaseDuration() {
+    if (threatPhase === "growling") {
+        return idleTimeoutFrames;
+    } else if (threatPhase === "whimper") {
+        return whimperWindowFrames;
+    } else if (threatPhase === "revealed") {
+        return revealWindowFrames;
+    }
+    return null;
+}
+
+/**
  * Temporary on-screen stand-in for the growl/whimper audio: shows
- * which side and phase the current threat is in, since there's no
- * sound yet to tell the player
+ * which side and phase the current threat is in, plus how long's
+ * left to react, since there's no sound yet to tell the player
  */
 function drawThreatDebug() {
     if (threatPhase === null) {
@@ -91,6 +106,14 @@ function drawThreatDebug() {
     textAlign(LEFT, TOP);
     textSize(24);
     text(threatSide.toUpperCase() + ": " + threatPhase, 20, 20);
+
+    const duration = getPhaseDuration();
+    if (duration !== null) {
+        const secondsLeft = max(0, (duration - phaseTimer) / 60);
+        text(secondsLeft.toFixed(1) + "s to react", 20, 50);
+    } else {
+        text("no rush yet", 20, 50);
+    }
     pop();
 }
 
