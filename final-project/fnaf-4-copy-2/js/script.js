@@ -1,5 +1,5 @@
 /**
- * FNAF 4 Mechanics
+ * Due Tomorrow
  * Agustin Maximo Lee
  *
  * A FNAF 4 style point and click. Hover left, right, or center to

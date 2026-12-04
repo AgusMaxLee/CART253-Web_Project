@@ -1,12 +1,12 @@
-# FNAF 4 MECHANICS
+# DUE TOMORROW
 
 Agustin Maximo Lee
 
-[View this project online](https://agusmaxlee.github.io/CART253-Web_Project/topics/arrays-prototype/fnaf-4-mechanics/)
+[View this project online](https://agusmaxlee.github.io/CART253-Web_Project/final-project/fnaf-4-copy-2/)
 
 ## Description
 
-> A small point and click inspired by Five Nights at Freddy's 4. Hover left, right, or center to look that direction, click to walk up and peek through that door, click again to shine the light, and click the bottom of the screen to back away. There's no movement, it's all just swapping between a handful of images depending on where you hover and click.
+> A Five Nights at Freddy's 4 inspired point and click, except the center door isn't an animatronic, it's your unfinished homework. Hover left, right, or center to look that direction, click to walk up and peek through that door, click again to shine the light, and click the bottom of the screen to back away. Bonnie and Chica still come knocking on the left and right doors, so check in on them in time or it's game over. The center door leads to a closet with a laptop inside, running a block of buggy code: find and fix every bug before sanity runs out, then go lie down and click "go to sleep" to win.
 
 ## Attribution
 
