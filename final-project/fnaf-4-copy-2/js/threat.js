@@ -45,8 +45,12 @@ let revealImages = {};
 let doorClosedImages = {};
 let jumpscareImages = {};
 
+// Plays while growling: same sound for either side, since it's not
+// supposed to say which door to check
+let footstepsSound;
+
 /**
- * Loads every image the threat mechanic needs
+ * Loads every image and sound the threat mechanic needs
  */
 async function loadThreatAssets() {
     revealImages.left = await loadImage('assets/images/Bonnie_Far.png');
@@ -61,6 +65,9 @@ async function loadThreatAssets() {
         jumpscareImages.right.delay(75);
     jumpscareImages.idle = await loadImage('assets/images/Jumpscare_Idle.gif');
     jumpscareImages.idle.delay(20);
+
+    footstepsSound = await loadSound('assets/sounds/Footsteps.mp3');
+    footstepsSound.loop(true);
 }
 
 /**
@@ -139,7 +146,10 @@ function drawDoorClosed() {
  */
 function updateThreat() {
     if (threatPhase === null) {
-        if (mode === "look" && random() < 0.01) {
+        // Idle in the main room, or heads-down at the computer, both
+        // leave left/right unwatched enough for a threat to show up
+        const atComputer = direction === "center" && (mode === "peek" || mode === "light");
+        if ((mode === "look" || atComputer) && random() < 0.01) {
             spawnThreat();
         }
         return;
@@ -157,12 +167,14 @@ function updateThreat() {
 }
 
 /**
- * Starts a threat growling at a random door, panned hard to that side
+ * Starts a threat growling at a random door. The footsteps aren't
+ * panned to either side on purpose, so the player has to check both
  */
 function spawnThreat() {
     threatSide = random(["left", "right"]);
     threatPhase = "growling";
     phaseTimer = 0;
+    footstepsSound.play();
 }
 
 /**
