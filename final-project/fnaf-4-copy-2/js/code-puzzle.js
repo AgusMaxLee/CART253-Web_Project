@@ -61,6 +61,12 @@ let laptopImg;
 let puzzleSolved = false;
 let puzzleFailed = false;
 
+// Plays once on hitting 0 sanity, and once on fixing every bug
+let errorSound;
+let successSound;
+const errorVolume = 0.8;
+const successVolume = 0.8;
+
 const lineHeight = 18;
 const puzzleTop = 40;
 const puzzleLeft = 40;
@@ -80,12 +86,17 @@ async function loadCodePuzzleAssets() {
     } catch (e) {
         jumpscareImages.center = jumpscareImages.idle;
     }
+
+    errorSound = await loadSound('assets/sounds/Error.mp3');
+    errorSound.amp(errorVolume);
+    successSound = await loadSound('assets/sounds/Success.mp3');
+    successSound.amp(successVolume);
 }
 
 /**
  * Draws the buggy code block: lines are neutral until clicked, then
  * green (guessed right) or red (guessed wrong), plus the sanity
- * count
+ * count and a hint once every bug is fixed
  */
 function drawCodePuzzle() {
     if (puzzleFailed) {
@@ -181,12 +192,14 @@ function tryFixLineAt(y) {
         fixedLines.add(index);
         if (fixedLines.size === brokenLines.size) {
             puzzleSolved = true;
+            successSound.play();
         }
     } else {
         wrongLines.add(index);
         sanity--;
         if (sanity <= 0) {
             puzzleFailed = true;
+            errorSound.play();
         }
     }
 }

@@ -45,9 +45,22 @@ let revealImages = {};
 let doorClosedImages = {};
 let jumpscareImages = {};
 
-// Plays while growling: same sound for either side, since it's not
-// supposed to say which door to check
+// Plays while growling (same sound for either side, since it's not
+// supposed to say which door to check), during a whimper, when a
+// door actually closes, and on any jumpscare
 let footstepsSound;
+let whimperSound;
+let doorClosedSound;
+let jumpscareSound;
+
+// Volume (0 to 1) for each sound above, tweak to balance the mix.
+const footstepsVolume = 0.2;
+const whimperVolume = 0.03;
+const doorClosedVolume = 0.8;
+const jumpscareVolume = 1.0;
+
+// How fast the footsteps play back (1 is normal speed)
+const footstepsRate = 1.6;
 
 /**
  * Loads every image and sound the threat mechanic needs
@@ -60,14 +73,22 @@ async function loadThreatAssets() {
     doorClosedImages.right = await loadImage('assets/images/Door_Closed_Right.png');
 
     jumpscareImages.left = await loadImage('assets/images/Jumpscare_Bonnie.gif');
-        jumpscareImages.left.delay(75);
+        jumpscareImages.left.delay(25);
     jumpscareImages.right = await loadImage('assets/images/Jumpscare_Chica.gif');
         jumpscareImages.right.delay(75);
     jumpscareImages.idle = await loadImage('assets/images/Jumpscare_Idle.gif');
     jumpscareImages.idle.delay(20);
 
     footstepsSound = await loadSound('assets/sounds/Footsteps.mp3');
+    footstepsSound.amp(footstepsVolume);
+    footstepsSound.rate(footstepsRate);
     footstepsSound.loop(true);
+    whimperSound = await loadSound('assets/sounds/Breathing.mp3');
+    whimperSound.amp(whimperVolume);
+    doorClosedSound = await loadSound('assets/sounds/Door_Closed.mp3');
+    doorClosedSound.amp(doorClosedVolume);
+    jumpscareSound = await loadSound('assets/sounds/Jumpscare_Sound.mp3');
+    jumpscareSound.amp(jumpscareVolume);
 }
 
 /**
@@ -186,6 +207,7 @@ function rollEncounter() {
 
     if (random() < 0.5) {
         threatPhase = "whimper";
+        whimperSound.play();
     } else {
         threatPhase = "waitingForLight";
     }
@@ -195,9 +217,11 @@ function rollEncounter() {
  * Plays the brief door-closed animation for the given side
  */
 function playDoorClosedAnimation(side) {
+    stopAllSounds();
     doorClosedSide = side;
     mode = "doorClosed";
     doorClosedTimer = 0;
+    doorClosedSound.play();
 }
 
 /**
@@ -240,10 +264,12 @@ function closeDoor() {
  * getting caught at that door, or "idle" for not checking in time
  */
 function triggerJumpscare(side) {
+    stopAllSounds();
     threatSide = null;
     threatPhase = null;
     pendingDoom = false;
     jumpscareSide = side;
     gameoverTimer = 0;
     mode = "gameover";
+    jumpscareSound.play();
 }

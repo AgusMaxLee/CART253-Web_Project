@@ -34,6 +34,11 @@ let stepsSound;
 let doorSound;
 let lightSound;
 
+// Volume (0 to 1) for each sound above, tweak to balance the mix
+const stepsVolume = 0.6;
+const doorVolume = 0.8;
+const lightVolume = 0.7;
+
 // Which overall mode we're in ("look", "transitioning", "peek", or
 // "light"), and which direction we last clicked into
 let mode = "look";
@@ -76,8 +81,11 @@ async function loadPointAndClickAssets() {
     transitionImg = await loadImage('assets/images/Transition.png');
 
     stepsSound = await loadSound('assets/sounds/Steps.mp3');
+    stepsSound.amp(stepsVolume);
     doorSound = await loadSound('assets/sounds/Door_Open.mp3');
+    doorSound.amp(doorVolume);
     lightSound = await loadSound('assets/sounds/Light.mp3');
+    lightSound.amp(lightVolume);
 }
 
 /**
@@ -217,6 +225,7 @@ function getZoneAt(x, y) {
  * playing the footstep sound as we start walking
  */
 function startTransition(target) {
+    stopAllSounds();
     transitionTarget = target;
     mode = "transitioning";
     transitionTimer = 0;
@@ -231,8 +240,16 @@ function startTransition(target) {
 function advanceTransition() {
     transitionTimer++;
     if (transitionTimer >= transitionDuration) {
+        stopAllSounds();
         mode = transitionTarget;
         transitionTimer = 0;
+
+        // Reached the threat's actual door: the footsteps have done
+        // their job. Keep playing at center/back, since a threat
+        // might still be unresolved on the other side
+        if (mode === "peek" && (direction === "left" || direction === "right")) {
+            footstepsSound.stop();
+        }
 
         // Arrived at a door (not the bottom "back" direction or the
         // centre one, since neither of those is a real door)

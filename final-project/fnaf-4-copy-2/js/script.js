@@ -44,6 +44,24 @@ function formatTime(ms) {
 }
 
 /**
+ * Cuts off every sound currently playing, so switching states never
+ * lets two sounds bleed into each other. The footsteps aren't included:
+ * it's meant to persist across states and only stops once the
+ * player actually reaches a door (see advanceTransition and the
+ * instant bed entry in mousePressed)
+ */
+function stopAllSounds() {
+    stepsSound.stop();
+    doorSound.stop();
+    lightSound.stop();
+    whimperSound.stop();
+    doorClosedSound.stop();
+    jumpscareSound.stop();
+    errorSound.stop();
+    successSound.stop();
+}
+
+/**
  * The running game clock, top right corner
  */
 function drawElapsedTimer() {
@@ -130,6 +148,7 @@ function mousePressed() {
 
     if (direction === "back" && (mode === "peek" || mode === "light") &&
         puzzleSolved && isOnSleepButton(mouseX, mouseY)) {
+        stopAllSounds();
         mode = "win";
         finalTime = millis();
         return;
@@ -140,7 +159,9 @@ function mousePressed() {
     if (mode === "look") {
         direction = clickedZone;
         if (direction === "back") {
-            // The bed is right there, no need to walk up to it
+            // The bed is right there, no need to walk up to it.
+            // Footsteps keep playing: the bed isn't a threat door
+            stopAllSounds();
             mode = "peek";
         } else {
             startTransition("peek");
@@ -148,6 +169,7 @@ function mousePressed() {
     } else if (mode === "peek") {
         if (clickedZone === "back") {
             if (direction === "back") {
+                stopAllSounds();
                 mode = "look";
             } else {
                 startTransition("look");
@@ -156,6 +178,7 @@ function mousePressed() {
             // Shining the light during a whimper is the wrong move
             triggerJumpscare(threatSide);
         } else {
+            stopAllSounds();
             mode = "light";
             lightSound.play();
 
@@ -168,6 +191,7 @@ function mousePressed() {
         if (clickedZone === "back") {
             if ((direction === "center" && puzzleSolved) || direction === "back") {
                 // Puzzle's done, or it's just the bed: no need to walk away slowly
+                stopAllSounds();
                 mode = "look";
             } else {
                 startTransition("look");
@@ -175,6 +199,7 @@ function mousePressed() {
         } else if (direction === "center") {
             tryFixLineAt(mouseY);
         } else {
+            stopAllSounds();
             mode = "peek";
             lightSound.play();
         }
