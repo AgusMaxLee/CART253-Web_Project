@@ -17,9 +17,14 @@
  * during a silent check looks safe for now, but it catches up once
  * you're back in the room.
  *
- * The point and click mechanic lives in point-and-click.js, and the
- * threat/reaction game mechanic lives in threat.js. This file just
- * ties the two together.
+ * The center door is a computer instead of an animatronic: shine the
+ * light to open a block of buggy code, click the broken lines to fix
+ * them, then go back and click "go to sleep" to win.
+ *
+ * The point and click mechanic lives in point-and-click.js, the
+ * threat/reaction game mechanic lives in threat.js, and the code
+ * puzzle mechanic lives in code-puzzle.js. This file just ties them
+ * together.
  */
 
 "use strict";
@@ -33,6 +38,7 @@ async function setup() {
     await loadPointAndClickAssets();
     setupZones();
     await loadThreatAssets();
+    await loadCodePuzzleAssets();
 }
 
 /**
@@ -41,6 +47,11 @@ async function setup() {
 function draw() {
     if (mode === "gameover") {
         drawGameOver();
+        return;
+    }
+
+    if (mode === "win") {
+        drawWin();
         return;
     }
 
@@ -78,7 +89,12 @@ function keyPressed() {
  * light (unless that would mean shining it during a whimper)
  */
 function mousePressed() {
-    if (mode === "gameover" || mode === "doorClosed") {
+    if (mode === "gameover" || mode === "doorClosed" || mode === "win") {
+        return;
+    }
+
+    if (mode === "look" && canSleep && isOnSleepButton(mouseX, mouseY)) {
+        mode = "win";
         return;
     }
 
@@ -104,7 +120,15 @@ function mousePressed() {
         }
     } else if (mode === "light") {
         if (clickedZone === "back") {
-            startTransition("look");
+            if (direction === "center" && puzzleSolved) {
+                // Puzzle's done, no need to walk away slowly
+                mode = "look";
+                canSleep = true;
+            } else {
+                startTransition("look");
+            }
+        } else if (direction === "center") {
+            tryFixLineAt(mouseY);
         } else {
             mode = "peek";
             lightSound.play();

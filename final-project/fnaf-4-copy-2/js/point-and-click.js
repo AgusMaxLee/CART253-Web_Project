@@ -57,16 +57,18 @@ async function loadPointAndClickAssets() {
         lookCenterImg
     ];
 
+    // Center has no peek/light image of its own anymore: the laptop
+    // image and the code puzzle UI (code-puzzle.js) replace both
     peekImages = [
         await loadImage('assets/images/Peek_Left.png'),
-        await loadImage('assets/images/Peek_Center.png'),
+        null,
         await loadImage('assets/images/Peek_Right.png'),
         await loadImage('assets/images/Peek_Back.png')
     ];
 
     lightImages = [
         await loadImage('assets/images/Light_Left.png'),
-        await loadImage('assets/images/Light_Center.png'),
+        null,
         await loadImage('assets/images/Light_Right.png'),
         await loadImage('assets/images/Light_Back.png')
     ];
@@ -103,13 +105,22 @@ function drawPointAndClick() {
         const hoverZone = getZoneAt(mouseX, mouseY);
         direction = (hoverZone === "back") ? "center" : hoverZone;
         image(getImageForDirection(lookImages, direction), 0, 0, width, height);
+        if (canSleep) {
+            drawSleepButton();
+        }
     } else if (mode === "transitioning") {
         image(transitionImg, 0, 0, width, height);
         advanceTransition();
     } else if (mode === "peek") {
-        image(getImageForDirection(peekImages, direction), 0, 0, width, height);
+        if (direction === "center") {
+            image(laptopImg, 0, 0, width, height);
+        } else {
+            image(getImageForDirection(peekImages, direction), 0, 0, width, height);
+        }
     } else if (mode === "light") {
-        if (threatPhase === "revealed" && direction === threatSide) {
+        if (direction === "center") {
+            drawCodePuzzle();
+        } else if (threatPhase === "revealed" && direction === threatSide) {
             image(revealImages[direction], 0, 0, width, height);
         } else {
             image(getImageForDirection(lightImages, direction), 0, 0, width, height);
