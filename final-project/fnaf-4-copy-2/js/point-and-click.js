@@ -220,6 +220,10 @@ function advanceTransition() {
             // catching up with us right now
             pendingDoom = false;
             triggerJumpscare("idle");
+        } else if (mode === "look" && puzzleFailed) {
+            // Ran out of sanity on the code puzzle, catching up now
+            puzzleFailed = false;
+            triggerJumpscare("center");
         }
     }
 }
