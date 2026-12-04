@@ -29,6 +29,40 @@
 
 "use strict";
 
+// Set once the player wins, so the win screen shows a frozen time
+// instead of one that keeps ticking up
+let finalTime = null;
+
+/**
+ * Formats milliseconds as "m:ss"
+ */
+function formatTime(ms) {
+    const totalSeconds = floor(ms / 1000);
+    const minutes = floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+}
+
+/**
+ * The running game clock, top right corner
+ */
+function drawElapsedTimer() {
+    const w = 160;
+    const h = 60;
+    const x = width - w;
+    const y = 0;
+
+    push();
+    noStroke();
+    fill(0);
+    rect(x, y, w, h);
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text(formatTime(millis()), x + w / 2, y + h / 2);
+    pop();
+}
+
 /**
  * Creates the canvas and loads everything both mechanics need
  */
@@ -62,6 +96,7 @@ function draw() {
 
     updateThreat();
     drawPointAndClick();
+    drawElapsedTimer();
 
     if (debugMode) {
         drawZoneOutlines();
@@ -96,6 +131,7 @@ function mousePressed() {
     if (direction === "back" && (mode === "peek" || mode === "light") &&
         puzzleSolved && isOnSleepButton(mouseX, mouseY)) {
         mode = "win";
+        finalTime = millis();
         return;
     }
 

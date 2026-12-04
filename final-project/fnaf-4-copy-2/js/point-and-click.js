@@ -105,6 +105,7 @@ function drawPointAndClick() {
         const hoverZone = getZoneAt(mouseX, mouseY);
         direction = (hoverZone === "back") ? "center" : hoverZone;
         image(getImageForDirection(lookImages, direction), 0, 0, width, height);
+        drawBackIndicator();
     } else if (mode === "transitioning") {
         image(transitionImg, 0, 0, width, height);
         advanceTransition();
@@ -117,6 +118,7 @@ function drawPointAndClick() {
                 drawSleepButton();
             }
         }
+        drawBackIndicator();
     } else if (mode === "light") {
         if (direction === "center") {
             drawCodePuzzle();
@@ -129,8 +131,30 @@ function drawPointAndClick() {
                     drawSleepButton();
                 }
             }
+            drawBackIndicator();
         }
     }
+}
+
+/**
+ * A small, mostly-transparent button-like hint with a down arrow
+ * over the bottom "back" zone, so it's obvious where to click
+ */
+function drawBackIndicator() {
+    const backZone = zones.find(zone => zone.name === "back");
+    const w = 120;
+    const h = 44;
+    const cx = backZone.x + backZone.w / 2;
+    const cy = backZone.y + backZone.h / 2;
+
+    push();
+    noStroke();
+    fill(255, 255, 255, 30);
+    rect(cx - w / 2, cy - h / 2, w, h, 8);
+
+    fill(255, 255, 255, 160);
+    triangle(cx - 10, cy - 6, cx + 10, cy - 6, cx, cy + 10);
+    pop();
 }
 
 /**

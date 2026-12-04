@@ -125,6 +125,7 @@ function drawCodePuzzle() {
     text("Sanity: " + sanity + "/" + maxSanity, width / 2, 12);
 
     pop();
+    drawBackIndicator();
 }
 
 /**
@@ -139,6 +140,7 @@ function drawComputerCrashed() {
     textSize(28);
     text("SYSTEM ERROR\nRestart required", width / 2, height / 2);
     pop();
+    drawBackIndicator();
 }
 
 /**
@@ -153,6 +155,7 @@ function drawCodeSuccess() {
     textSize(28);
     text("All bugs fixed.\nCode runs successfully.", width / 2, height / 2);
     pop();
+    drawBackIndicator();
 }
 
 /**
@@ -236,6 +239,8 @@ function drawWin() {
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(32);
-    text("You finished the assignment. Goodnight.", width / 2, height / 2);
+    text("You finished the assignment. Goodnight.", width / 2, height / 2 - 20);
+    textSize(20);
+    text("Time: " + formatTime(finalTime), width / 2, height / 2 + 30);
     pop();
 }
