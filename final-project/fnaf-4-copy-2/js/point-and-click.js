@@ -105,9 +105,6 @@ function drawPointAndClick() {
         const hoverZone = getZoneAt(mouseX, mouseY);
         direction = (hoverZone === "back") ? "center" : hoverZone;
         image(getImageForDirection(lookImages, direction), 0, 0, width, height);
-        if (canSleep) {
-            drawSleepButton();
-        }
     } else if (mode === "transitioning") {
         image(transitionImg, 0, 0, width, height);
         advanceTransition();
@@ -116,14 +113,22 @@ function drawPointAndClick() {
             image(laptopImg, 0, 0, width, height);
         } else {
             image(getImageForDirection(peekImages, direction), 0, 0, width, height);
+            if (direction === "back") {
+                drawSleepButton();
+            }
         }
     } else if (mode === "light") {
         if (direction === "center") {
             drawCodePuzzle();
-        } else if (threatPhase === "revealed" && direction === threatSide) {
-            image(revealImages[direction], 0, 0, width, height);
         } else {
-            image(getImageForDirection(lightImages, direction), 0, 0, width, height);
+            if (threatPhase === "revealed" && direction === threatSide) {
+                image(revealImages[direction], 0, 0, width, height);
+            } else {
+                image(getImageForDirection(lightImages, direction), 0, 0, width, height);
+                if (direction === "back") {
+                    drawSleepButton();
+                }
+            }
         }
     }
 }

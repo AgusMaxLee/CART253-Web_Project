@@ -60,7 +60,6 @@ const maxSanity = 3;
 let laptopImg;
 let puzzleSolved = false;
 let puzzleFailed = false;
-let canSleep = false;
 
 const lineHeight = 18;
 const puzzleTop = 40;
@@ -190,23 +189,30 @@ function tryFixLineAt(y) {
 }
 
 /**
- * The button that appears in the main room once the puzzle's solved
+ * The button shown over the bed (direction "back"): greyed out and
+ * unclickable until the puzzle's solved
  */
 function drawSleepButton() {
-    const w = 200;
+    const w = 260;
     const h = 60;
     const x = (width - w) / 2;
     const y = height / 2 - h / 2;
 
     push();
-    fill(40, 40, 80);
-    stroke(255);
+    if (puzzleSolved) {
+        fill(40, 40, 80);
+        stroke(255);
+    } else {
+        fill(80);
+        stroke(150);
+    }
     rect(x, y, w, h);
     noStroke();
-    fill(255);
+    fill(puzzleSolved ? 255 : 180);
     textAlign(CENTER, CENTER);
-    textSize(20);
-    text("Go to sleep", x + w / 2, y + h / 2);
+    textSize(14);
+    const label = puzzleSolved ? "Go to sleep" : "Can't sleep yet, I have a project due soon...";
+    text(label, x, y, w, h);
     pop();
 }
 
@@ -214,7 +220,7 @@ function drawSleepButton() {
  * Whether (mx, my) landed on the sleep button
  */
 function isOnSleepButton(mx, my) {
-    const w = 200;
+    const w = 260;
     const h = 60;
     const x = (width - w) / 2;
     const y = height / 2 - h / 2;

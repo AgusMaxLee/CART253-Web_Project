@@ -93,7 +93,8 @@ function mousePressed() {
         return;
     }
 
-    if (mode === "look" && canSleep && isOnSleepButton(mouseX, mouseY)) {
+    if (direction === "back" && (mode === "peek" || mode === "light") &&
+        puzzleSolved && isOnSleepButton(mouseX, mouseY)) {
         mode = "win";
         return;
     }
@@ -102,10 +103,19 @@ function mousePressed() {
 
     if (mode === "look") {
         direction = clickedZone;
-        startTransition("peek");
+        if (direction === "back") {
+            // The bed is right there, no need to walk up to it
+            mode = "peek";
+        } else {
+            startTransition("peek");
+        }
     } else if (mode === "peek") {
         if (clickedZone === "back") {
-            startTransition("look");
+            if (direction === "back") {
+                mode = "look";
+            } else {
+                startTransition("look");
+            }
         } else if (threatPhase === "whimper" && direction === threatSide) {
             // Shining the light during a whimper is the wrong move
             triggerJumpscare(threatSide);
@@ -120,10 +130,9 @@ function mousePressed() {
         }
     } else if (mode === "light") {
         if (clickedZone === "back") {
-            if (direction === "center" && puzzleSolved) {
-                // Puzzle's done, no need to walk away slowly
+            if ((direction === "center" && puzzleSolved) || direction === "back") {
+                // Puzzle's done, or it's just the bed: no need to walk away slowly
                 mode = "look";
-                canSleep = true;
             } else {
                 startTransition("look");
             }
