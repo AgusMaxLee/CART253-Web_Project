@@ -172,6 +172,15 @@ function mousePressed() {
                 stopAllSounds();
                 mode = "look";
             } else {
+                if (threatPhase === "waitingForLight" && direction === threatSide) {
+                    // Walked away from a silent threat instead of
+                    // shining the light or closing on it: looks safe
+                    // for now, but it catches up once we're back in
+                    // the room
+                    pendingDoom = true;
+                    threatSide = null;
+                    threatPhase = null;
+                }
                 startTransition("look");
             }
         } else if (threatPhase === "whimper" && direction === threatSide) {
