@@ -61,11 +61,17 @@ let laptopImg;
 let puzzleSolved = false;
 let puzzleFailed = false;
 
-// Plays once on hitting 0 sanity, and once on fixing every bug
+// Plays once on hitting 0 sanity, once on fixing every bug, and once
+// on actually falling asleep
 let errorSound;
 let successSound;
+let winSound;
 const errorVolume = 0.8;
 const successVolume = 0.8;
+const winVolume = 0.8;
+
+// The error buzzes a bit quicker than its recorded speed
+const errorRate = 1.3;
 
 const lineHeight = 18;
 const puzzleTop = 40;
@@ -89,8 +95,11 @@ async function loadCodePuzzleAssets() {
 
     errorSound = await loadSound('assets/sounds/Error.mp3');
     errorSound.amp(errorVolume);
+    errorSound.rate(errorRate);
     successSound = await loadSound('assets/sounds/Success.mp3');
     successSound.amp(successVolume);
+    winSound = await loadSound('assets/sounds/Win.mp3');
+    winSound.amp(winVolume);
 }
 
 /**

@@ -1,13 +1,14 @@
 /**
  * Threat / Reaction Game Mechanic
  *
- * Bonnie (left) and Chica (right) can randomly show up while idle.
- * Check that door within 10 seconds or it's game over. Checking it
- * either gives a whimper (close blind within the window, don't
- * shine the light) or stays silent (shine the light to see it, then
- * close within the window). Closing blind during a silent threat
- * looks safe at first, but it catches up once we're back in the
- * main room.
+ * Running on no sleep and too much stress, the player's own mind
+ * starts turning against them: a demon can show up at the left or
+ * right door at any time. Check that door within 10 seconds or it's
+ * game over. Checking it either gives a whimper (close blind within
+ * the window, don't shine the light) or stays silent (shine the
+ * light to see it, then close within the window). Closing blind
+ * during a silent threat looks safe at first, but it catches up once
+ * we're back in the main room.
  */
 
 // Which door (if any) has a threat, and what stage that encounter is

@@ -2,24 +2,27 @@
  * Due Tomorrow
  * Agustin Maximo Lee
  *
- * A FNAF 4 style point and click. Hover left, right, or center to
- * look that way. Click to walk up and peek through that door, click
- * again to shine the light, and click the bottom of the screen to
- * back away. No controls besides the mouse, everything is just
- * swapping between a handful of images.
+ * It's the night before an assignment is due, and there's no
+ * sleeping until the code actually runs. Running on no sleep and too
+ * much stress starts turning the player's own mind against them.
+ * Hover left, right, or center to look that way, click to walk up
+ * and peek through that door, click again to shine the light, and
+ * click the bottom of the screen to back away. No controls besides
+ * the mouse, everything is just swapping between a handful of
+ * images.
  *
- * Bonnie (left) and Chica (right) give themselves away with a growl
- * on whichever door they're at (shown as red debug text for now,
- * until that's an actual sound). Check that door within 10 seconds
- * or it's game over. Once there, either a whimper happens (hit
- * [space] within 3 seconds, don't shine the light) or it's silent
- * (shine the light, then [space] within 2 seconds). Closing blind
- * during a silent check looks safe for now, but it catches up once
- * you're back in the room.
+ * A demon can show up at the left or right door at any time, giving
+ * itself away with a growl. Check that door within 10 seconds or
+ * it's game over. Once there, either a whimper happens (hit [space]
+ * within 3 seconds, don't shine the light) or it's silent (shine the
+ * light, then [space] within 2 seconds). Closing blind during a
+ * silent check looks safe for now, but it catches up once you're
+ * back in the room.
  *
- * The center door is a computer instead of an animatronic: shine the
- * light to open a block of buggy code, click the broken lines to fix
- * them, then go back and click "go to sleep" to win.
+ * The center door is a closet with a laptop instead of a demon:
+ * shine the light to open a block of buggy code, click the broken
+ * lines to fix them, then go back to bed and click "go to sleep" to
+ * finally win.
  *
  * The point and click mechanic lives in point-and-click.js, the
  * threat/reaction game mechanic lives in threat.js, and the code
@@ -59,6 +62,7 @@ function stopAllSounds() {
     jumpscareSound.stop();
     errorSound.stop();
     successSound.stop();
+    winSound.stop();
 }
 
 /**
@@ -151,6 +155,7 @@ function mousePressed() {
         stopAllSounds();
         mode = "win";
         finalTime = millis();
+        winSound.play();
         return;
     }
 

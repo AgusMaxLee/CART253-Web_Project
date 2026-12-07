@@ -6,7 +6,7 @@ Agustin Maximo Lee
 
 ## Description
 
-> A Five Nights at Freddy's 4 inspired point and click, except the center door isn't an animatronic, it's your unfinished homework. Hover left, right, or center to look that direction, click to walk up and peek through that door, click again to shine the light, and click the bottom of the screen to back away. Bonnie and Chica still come knocking on the left and right doors, so check in on them in time or it's game over. The center door leads to a closet with a laptop inside, running a block of buggy code: find and fix every bug before sanity runs out, then go lie down and click "go to sleep" to win.
+> A Five Nights at Freddy's 4 inspired point and click about pulling an all-nighter: you can't go to sleep until the code on your laptop actually runs, and running on no sleep and too much stress starts turning your own mind against you. Hover left, right, or center to look that direction, click to walk up and peek through that door, click again to shine the light, and click the bottom of the screen to back away. A demon can show up at the left or right door at any time, so check in on it before time runs out or it's game over. The center door leads to a closet with a laptop inside, running a block of buggy code: find and fix every bug before sanity runs out, then go lie down and click "go to sleep" to finally win.
 
 ## Attribution
 
