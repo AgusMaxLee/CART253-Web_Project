@@ -236,7 +236,7 @@ function drawSleepButton() {
     fill(puzzleSolved ? 255 : 180);
     textAlign(CENTER, CENTER);
     textSize(14);
-    const label = puzzleSolved ? "Go to sleep" : "Can't sleep yet, I have a project due soon...";
+    const label = puzzleSolved ? "Go to sleep" : "Can't sleep yet, I have a project due tomorrow...";
     text(label, x, y, w, h);
     pop();
 }
@@ -256,7 +256,7 @@ function isOnSleepButton(mx, my) {
  * The win screen once the player's clicked "go to sleep"
  */
 function drawWin() {
-    background(10, 10, 40);
+    image(bedImg, 0, 0, width, height);
     push();
     fill(255);
     textAlign(CENTER, CENTER);
@@ -264,5 +264,8 @@ function drawWin() {
     text("You finished the assignment. Goodnight.", width / 2, height / 2 - 20);
     textSize(20);
     text("Time: " + formatTime(finalTime), width / 2, height / 2 + 30);
+    textSize(14);
+    fill(200);
+    text("Click to play again", width / 2, height / 2 + 70);
     pop();
 }

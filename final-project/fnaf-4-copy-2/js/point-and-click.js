@@ -20,6 +20,10 @@ let lightImages = [];
 // Shown briefly while switching between look and peek
 let transitionImg;
 
+// The unlit bed, reused as a background behind the main menu and
+// win screen
+let bedImg;
+
 // An array of screen regions, each one a clickable/hoverable zone
 let zones = [];
 
@@ -39,9 +43,10 @@ const stepsVolume = 0.6;
 const doorVolume = 0.8;
 const lightVolume = 0.7;
 
-// Which overall mode we're in ("look", "transitioning", "peek", or
-// "light"), and which direction we last clicked into
-let mode = "look";
+// Which overall mode we're in ("menu", "intro", "look",
+// "transitioning", "peek", or "light"), and which direction we last
+// clicked into
+let mode = "menu";
 let direction = "center";
 
 // Used while mode is "transitioning": where we're headed ("peek" or
@@ -63,22 +68,25 @@ async function loadPointAndClickAssets() {
     ];
 
     // Center has no peek/light image of its own anymore: the laptop
-    // image and the code puzzle UI (code-puzzle.js) replace both
+    // image and the code puzzle UI (code-puzzle.js) replace both.
+    // Back has no light state: peeking at the bed goes straight to
+    // the lit image, there's nothing left to shine the light on
     peekImages = [
         await loadImage('assets/images/Peek_Left.png'),
         null,
         await loadImage('assets/images/Peek_Right.png'),
-        await loadImage('assets/images/Peek_Back.png')
+        await loadImage('assets/images/Light_Back.png')
     ];
 
     lightImages = [
         await loadImage('assets/images/Light_Left.png'),
         null,
         await loadImage('assets/images/Light_Right.png'),
-        await loadImage('assets/images/Light_Back.png')
+        null
     ];
 
     transitionImg = await loadImage('assets/images/Transition.png');
+    bedImg = await loadImage('assets/images/Peek_Back.png');
 
     stepsSound = await loadSound('assets/sounds/Steps.mp3');
     stepsSound.amp(stepsVolume);
@@ -135,9 +143,6 @@ function drawPointAndClick() {
                 image(revealImages[direction], 0, 0, width, height);
             } else {
                 image(getImageForDirection(lightImages, direction), 0, 0, width, height);
-                if (direction === "back") {
-                    drawSleepButton();
-                }
             }
             drawBackIndicator();
         }

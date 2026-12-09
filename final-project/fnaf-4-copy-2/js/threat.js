@@ -3,7 +3,7 @@
  *
  * Running on no sleep and too much stress, the player's own mind
  * starts turning against them: a demon can show up at the left or
- * right door at any time. Check that door within 10 seconds or it's
+ * right door at any time. Check that door within 15 seconds or it's
  * game over. Checking it either gives a whimper (close blind within
  * the window, don't shine the light) or stays silent (shine the
  * light to see it, then close within the window). Closing blind
@@ -20,7 +20,7 @@ let threatPhase = null;
 let phaseTimer = 0;
 
 // How long the player has before each phase becomes a jumpscare
-const idleTimeoutFrames = 600;
+const idleTimeoutFrames = 900;
 const whimperWindowFrames = 120;
 const revealWindowFrames = 60;
 
@@ -28,6 +28,11 @@ const revealWindowFrames = 60;
 // without shining the light first: looks fine right now, but it
 // catches up once they're back in the main room
 let pendingDoom = false;
+
+// No threat spawns before this (millis()) timestamp: gives the
+// player a grace period to look around on their very first run,
+// set by startGame() in menu.js
+let threatGraceEnd = 0;
 
 // Shown briefly after a successful close, and which side it's for
 let doorClosedTimer = 0;
@@ -98,6 +103,17 @@ async function loadThreatAssets() {
 function drawGameOver() {
     if (gameoverTimer >= jumpscareGifDuration) {
         background(200, 0, 0);
+        push();
+        textAlign(CENTER, CENTER);
+        fill(0);
+        textStyle(BOLD);
+        textSize(32);
+        text("PROJECT OVERDUE", width / 2, height / 2);
+        textStyle(NORMAL);
+        fill(255);
+        textSize(16);
+        text("Click to try again", width / 2, height - 40);
+        pop();
     } else {
         image(jumpscareImages[jumpscareSide], 0, 0, width, height);
     }
@@ -171,7 +187,7 @@ function updateThreat() {
         // Idle in the main room, or heads-down at the computer, both
         // leave left/right unwatched enough for a threat to show up
         const atComputer = direction === "center" && (mode === "peek" || mode === "light");
-        if ((mode === "look" || atComputer) && random() < 0.01) {
+        if (millis() >= threatGraceEnd && (mode === "look" || atComputer) && random() < 0.01) {
             spawnThreat();
         }
         return;
@@ -266,6 +282,7 @@ function closeDoor() {
  */
 function triggerJumpscare(side) {
     stopAllSounds();
+    footstepsSound.stop();
     threatSide = null;
     threatPhase = null;
     pendingDoom = false;

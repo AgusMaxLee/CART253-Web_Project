@@ -12,7 +12,7 @@
  * images.
  *
  * A demon can show up at the left or right door at any time, giving
- * itself away with a growl. Check that door within 10 seconds or
+ * itself away with a growl. Check that door within 15 seconds or
  * it's game over. Once there, either a whimper happens (hit [space]
  * within 3 seconds, don't shine the light) or it's silent (shine the
  * light, then [space] within 2 seconds). Closing blind during a
@@ -35,6 +35,10 @@
 // Set once the player wins, so the win screen shows a frozen time
 // instead of one that keeps ticking up
 let finalTime = null;
+
+// When the actual game (not the menu or intro dialogue) started,
+// so the elapsed timer doesn't count time spent reading the intro
+let gameStartTime = 0;
 
 /**
  * Formats milliseconds as "m:ss"
@@ -81,7 +85,7 @@ function drawElapsedTimer() {
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(32);
-    text(formatTime(millis()), x + w / 2, y + h / 2);
+    text(formatTime(millis() - gameStartTime), x + w / 2, y + h / 2);
     pop();
 }
 
@@ -101,6 +105,16 @@ async function setup() {
  * Draws whichever screen fits the current mode
  */
 function draw() {
+    if (mode === "menu") {
+        drawMenu();
+        return;
+    }
+
+    if (mode === "intro") {
+        drawIntro();
+        return;
+    }
+
     if (mode === "gameover") {
         drawGameOver();
         return;
@@ -146,15 +160,35 @@ function keyPressed() {
  * light (unless that would mean shining it during a whimper)
  */
 function mousePressed() {
-    if (mode === "gameover" || mode === "doorClosed" || mode === "win") {
+    if (mode === "menu") {
+        mode = "intro";
+        introIndex = 0;
+        return;
+    }
+
+    if (mode === "intro") {
+        introIndex++;
+        if (introIndex >= introLines.length) {
+            startGame();
+        }
+        return;
+    }
+
+    if (mode === "gameover" || mode === "win") {
+        resetGame();
+        return;
+    }
+
+    if (mode === "doorClosed") {
         return;
     }
 
     if (direction === "back" && (mode === "peek" || mode === "light") &&
         puzzleSolved && isOnSleepButton(mouseX, mouseY)) {
         stopAllSounds();
+        footstepsSound.stop();
         mode = "win";
-        finalTime = millis();
+        finalTime = millis() - gameStartTime;
         winSound.play();
         return;
     }
@@ -188,6 +222,9 @@ function mousePressed() {
                 }
                 startTransition("look");
             }
+        } else if (direction === "back") {
+            // No light state for the bed: peeking already shows it
+            // lit, there's nothing else to do here
         } else if (threatPhase === "whimper" && direction === threatSide) {
             // Shining the light during a whimper is the wrong move
             triggerJumpscare(threatSide);
@@ -203,8 +240,8 @@ function mousePressed() {
         }
     } else if (mode === "light") {
         if (clickedZone === "back") {
-            if ((direction === "center" && puzzleSolved) || direction === "back") {
-                // Puzzle's done, or it's just the bed: no need to walk away slowly
+            if (direction === "center" && puzzleSolved) {
+                // Puzzle's done: no need to walk away slowly
                 stopAllSounds();
                 mode = "look";
             } else {
