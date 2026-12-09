@@ -91,3 +91,19 @@
 > For the last one, I wanted to see if I could fake a whole game engine using WEBGL, and it turns out p5 already has a bunch of functions built in to help with exactly that. I was honestly surprised how easy it was to just plug in the functions p5 already gives you and end up with a literal first person shooter.
 
 ![Screenshot of this week's prototypes](./images/page7-screenshot.png)
+
+## December 9, 2026
+
+> For the final project I went back to the FNAF 4 point and click I built waaay back during the arrays challenges, just the movement, the room, and the lights. Someone in class showed an interactive thing that was basically just clicking through images, and that made me think you could rebuild pretty much any point and click game that way. I like sticking with one project instead of starting five new ones every week, so this was my chance to actually finish what I started.
+
+> The thing that actually surprised me was the states. I started out with if/else for literally everything. Every door has its own state, and once youre at a door theres a random roll that decides if the monster backs off or comes closer, then once its close it either leaves again or jumpscares you, and leaving the door updates a whole other pile of stuff too. So its states inside states inside states, total spaghetti. A mechanic that sounds this simple turned into something that was honestly kind of mind breaking to manage. It was the hardest part by far, but also really fun, and Im genuinely happy it actually works. It feels like a real game even though its all just images and gifs.
+
+> I originally wanted closing a door to be a toggle, so youd just stay there after closing it. Then I realized, why not just send the player straight back to idle instead? Thats one less state and one less mechanic to track, and I already had way too many of those. It also just feels more natural to play, so it ended up being a win on both ends.
+
+> What I actually want from people playing this is to laugh, jump, or just get stressed out. Youre getting jumpscared the first time no matter what, theres no way around explaining it, you just have to play it blind. The actual twist though came from a classmates presentation, they had a whole slide of every bug they ran into while building their project, and it made me think: what if instead of just surviving the night, you also have to finish an assignment and fix the bugs before the monster gets you. Thats the part that makes it more than just a FNAF 4 copy.
+
+> The hardest part wasnt even the code, it was making the whole thing feel like mine instead of just a remake. Having the player hiding in a closet trying to finish a project thats due tomorrow so they can finally go to sleep is what made it personal. Pretty much every programming student has lived that exact night at least once.
+
+> In the future I want to add more nights, each one harder than the last, with trickier bugs that take longer to spot. And honestly the code part doesnt even need to stay code. Swap the buggy JS for a math problem, or basically any other subject with a "right answer," and the exact same panic-while-something-hunts-you loop still works. That alone could make it reach a lot more people than just programming students pulling an all-nighter.
+
+![Screenshot of Due Tomorrow](./images/due-tomorrow-screenshot.png)

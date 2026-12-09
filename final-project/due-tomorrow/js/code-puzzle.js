@@ -84,14 +84,9 @@ const puzzleLeft = 40;
 async function loadCodePuzzleAssets() {
     laptopImg = await loadImage('assets/images/Closet_Laptop.png');
 
-    // shortcut: falls back to the idle jumpscare until this asset
-    // exists, so a missing file doesn't crash the whole game's setup
-    try {
-        jumpscareImages.center = await loadImage('assets/images/Jumpscare_Center.gif');
-        jumpscareImages.center.delay(75);
-    } catch (e) {
-        jumpscareImages.center = jumpscareImages.idle;
-    }
+    // The center door has no jumpscare of its own, it always falls
+    // back to the idle one
+    jumpscareImages.center = jumpscareImages.idle;
 
     errorSound = await loadSound('assets/sounds/Error.mp3');
     errorSound.amp(errorVolume);
